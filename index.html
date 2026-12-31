@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Story ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#080c20;
+  --purple:#a78bfa;
+  --pink:#d8b4fe;
+  --blue:#7895e8;
+  --text:#f3efff;
+  --muted:#aaaac7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Manrope,sans-serif;
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;inset:0;z-index:-1;
+  background:
+  radial-gradient(ellipse at 15% 15%,#42316a55,transparent 45%),
+  radial-gradient(ellipse at 85% 65%,#263d7655,transparent 45%);
+}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.star{
+  position:absolute;background:#d9c9ff;
+  border-radius:50%;animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{from{opacity:.2}to{opacity:1}}
+nav{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px 8%;border-bottom:1px solid #ffffff12;
+}
+.logo{font-family:'DM Serif Display';font-size:22px;color:#c9b4ff}
+nav span{font-size:11px;letter-spacing:3px;color:var(--muted)}
+section{padding:100px 9%;max-width:1050px;margin:auto}
+.hero{
+  min-height:85vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+}
+.eyebrow{letter-spacing:4px;font-size:11px;color:#b7a0f6;margin-bottom:24px}
+h1,h2{font-family:'DM Serif Display',serif;font-weight:400}
+h1{font-size:clamp(48px,9vw,90px);line-height:1.1}
+h1 em{color:#b7a0f6}
+.hero p{color:var(--muted);margin:25px 0;line-height:1.9}
+button{
+  background:linear-gradient(120deg,#9b80e8,#647fc7);
+  color:white;border:0;border-radius:30px;padding:15px 27px;
+  font-family:inherit;cursor:pointer;font-size:13px;
+  transition:.3s;
+}
+button:hover{transform:translateY(-3px);box-shadow:0 8px 30px #9278e755}
+.small-heart{color:#b9a0ff;font-size:24px;margin-bottom:20px}
+h2{font-size:clamp(32px,5vw,49px);margin-bottom:18px}
+.subtitle{color:var(--muted);line-height:1.8;margin-bottom:40px}
+.story-card{
+  background:#ffffff08;border:1px solid #b7a0f626;
+  padding:30px;border-radius:18px;margin:20px 0;
+  transition:.3s;
+}
+.story-card:hover{border-color:#a78bfa88;transform:translateY(-3px)}
+.number{color:#a78bfa;letter-spacing:3px;font-size:11px;margin-bottom:12px}
+.story-card h3{font-family:'DM Serif Display';font-size:25px;font-weight:400;margin-bottom:12px}
+.story-card p{color:var(--muted);line-height:1.9;font-size:14px}
+.quote{
+  text-align:center;padding:65px 25px;
+  border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12;
+  margin:30px 0;
+}
+.quote p{font-family:'DM Serif Display';font-size:clamp(24px,4vw,38px);line-height:1.5;color:#d4c2ff}
+.memory{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px
+}
+.memory div{
+  padding:25px 15px;text-align:center;
+  border:1px solid #ffffff15;background:#ffffff07;border-radius:15px
+}
+.memory strong{display:block;color:#c4adff;font-size:24px;margin-bottom:10px}
+.memory span{font-size:12px;color:var(--muted)}
+.letter{
+  background:linear-gradient(145deg,#1b1a3c,#111b38);
+  border:1px solid #a78bfa44;padding:clamp(25px,6vw,55px);
+  border-radius:20px;line-height:2;color:#d8d5ed;
+}
+.letter h2{color:#d1bdff;margin-bottom:25px}
+.letter p{margin-bottom:18px;font-size:14px}
+.signature{color:#c3a9ff;font-family:'DM Serif Display';font-size:25px}
+footer{text-align:center;padding:45px 20px;color:#777b9b;font-size:11px;letter-spacing:2px}
+@media(max-width:600px){
+ section{padding:75px 7%}
+ nav{padding:20px 6%}
+ .memory{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+
+<nav>
+  <div class="logo">M ♡ Z</div>
+  <span>OUR LITTLE UNIVERSE</span>
+</nav>
+
+<section class="hero">
+  <div class="small-heart">✧ ♡ ✧</div>
+  <div class="eyebrow">DECEMBER 31, 2026</div>
+  <h1>It was always<br><em>you.</em></h1>
+  <p>
+    Bazı hikâyeler nasıl başlayacağını bilmeden başlar.<br>
+    Bizimki de tam olarak öyleydi.
+  </p>
+  <button onclick="document.getElementById('beginning').scrollIntoView({behavior:'smooth'})">
+    Hikâyemize git ↓
+  </button>
+</section>
+
+<section id="beginning">
+  <div class="eyebrow">CHAPTER 01 — THE BEGINNING</div>
+  <h2>Where it all began...</h2>
+  <p class="subtitle">
+    Kim bilebilirdi ki küçücük bir tesadüf,
+    bir gün bizim hikâyemize dönüşecek?
+  </p>
+
+  <div class="story-card">
+    <div class="number">01 / THE FIRST CONNECTION</div>
+    <h3>Manifest Girls ♡</h3>
+    <p>
+      Her şey Manifest Girls ile başladı.
+      Senin Zoktay fanı olduğun, benim Hilal'i shiplediğim
+      o zamanlar... Belki de ikimizin hikâyesinin ilk
+      sayfası çoktan yazılmaya başlamıştı.
+    </p>
+  </div>
+
+  <div class="story-card">
+    <div class="number">02 / THE PLOT TWIST</div>
+    <h3>Bir dakika... Biz mi?</h3>
+    <p>
+      Bir zamanlar başkalarını birbirine yakıştırıyorduk.
+      Sonra bir baktık, kendi hikâyemizin başrolleri olmuşuz.
+      Hayatın en güzel sürprizlerinden biri galiba buydu.
+    </p>
+  </div>
+
+  <div class="story-card">
+    <div class="number">03 / OUR STORY</div>
+    <h3>Ve sonra sen...</h3>
+    <p>
+      Mesafeler, konuşmalar, küçük mutluluklar ve birlikte
+      biriktirdiğimiz anılar. Her şeyin kendine ait bir
+      anlamı var. Çünkü artık hikâyemizde sen varsın.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="quote">
+    <div class="eyebrow">A LITTLE REMINDER</div>
+    <p>"Bir zamanlar onları shipliyorduk.<br>
+    Şimdi kendi hikâyemizi yaşıyoruz."</p>
+    <div style="margin-top:20px;color:#9d91c8">— us, somehow ♡</div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">CHAPTER 02 — OUR LITTLE WORLD</div>
+  <h2>Little things, big feelings.</h2>
+  <p class="subtitle">
+    Belki herkes için sıradan olan şeyler,
+    bizim için bambaşka anlamlar taşıyor.
+  </p>
+  <div class="memory">
+    <div><strong>♡</strong><span>Our conversations</span></div>
+    <div><strong>✧</strong><span>Our little jokes</span></div>
+    <div><strong>∞</strong><span>Our memories</span></div>
+    <div><strong>☾</strong><span>Our late nights</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">CHAPTER 03 — ONE LAST THING</div>
+  <h2>A letter for you.</h2>
+  <p class="subtitle">Bu sayfayı senin için sakladım.</p>
+  <div class="letter">
+    <h2>Sevgilim,</h2>
+    <p>
+      Bazen düşünüyorum da, birbirimizi hiç tanımıyor
+      olsaydık şu an hayatlarımız nasıl olurdu?
+      Belki de aynı şeylere güleceğimizden, geceleri
+      saatlerce konuşacağımızdan, birbirimizin gününün
+      bir parçası olacağımızdan hiç haberimiz olmayacaktı.
+    </p>
+    <p>
+      Her şeyin Manifest Girls ile başlaması hâlâ bana
+      çok tatlı geliyor. Bir zamanlar başkalarını shipleyen
+      iki insanın, bir gün kendi hikâyesini yazacağını
+      kim tahmin edebilirdi?
+    </p>
+    <p>
+      Bu yılın bitmesine saatler kala sana söylemek
+      istediğim şey şu: Hayatıma girdiğin için mutluyum.
+      Aramızdaki mesafe ne kadar olursa olsun,
+      birlikte yaşadığımız küçük anların benim için
+      ne kadar değerli olduğunu bilmeni istiyorum.
+    </p>
+    <p>
+      Yeni yılda birlikte daha çok anı biriktirelim,
+      daha çok gülelim, birbirimizi daha çok tanıyalım.
+      Umarım bir gün bu sayfayı yan yana oturup
+      okur ve ne kadar yol aldığımıza birlikte güleriz.
+    </p>
+    <p>
+      Bu sadece yeni yıl için hazırlanmış küçük bir
+      sürpriz değil. Bizim hikâyemizden küçük bir parça.
+      Ve ben devamını merakla bekliyorum.
+    </p>
+    <p class="signature">Seni çok seviyorum. ♡</p>
+  </div>
+</section>
+
+<footer>
+  MADE WITH LOVE · DECEMBER 31, 2026<br><br>
+  OUR STORY IS STILL BEING WRITTEN. ✧
+</footer>
+
+<script>
+const stars=document.getElementById('stars');
+for(let i=0;i<65;i++){
+ const s=document.createElement('span');
+ s.className='star';
+ const size=Math.random()*3+1;
+ s.style.width=size+'px';
+ s.style.height=size+'px';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.animationDelay=Math.random()*3+'s';
+ stars.appendChild(s);
+}
+</script>
+</body>
+</html>
