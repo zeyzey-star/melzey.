@@ -1,0 +1,758 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mutlu yıllar, sevgilim ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#090b20;
+  --purple:#24143d;
+  --lav:#d9bfff;
+  --pink:#e8c5dc;
+  --white:#f9efff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  overflow:hidden;
+  color:var(--white);
+  font-family:Montserrat,sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 100%,#49305e 0%,transparent 50%),
+    radial-gradient(ellipse at 15% 10%,#30244f 0%,transparent 42%),
+    linear-gradient(145deg,#080b20,#19102f,#080b20);
+}
+#stars,#petals,#glows{
+  position:fixed;inset:0;pointer-events:none;overflow:hidden;
+}
+#stars{z-index:0}#petals{z-index:4}#glows{z-index:2}
+.star{
+  position:absolute;width:3px;height:3px;border-radius:50%;
+  background:#fff;box-shadow:0 0 10px #e1c5ff;
+  animation:twinkle 2.8s infinite alternate;
+}
+@keyframes twinkle{to{opacity:.2;transform:scale(.4)}}
+.petal{
+  position:absolute;top:-30px;
+  color:#e7c8e3;opacity:.7;
+  animation:petalFall linear forwards;
+}
+@keyframes petalFall{
+  to{transform:translate(50px,110vh) rotate(400deg);opacity:0}
+}
+.screen{
+  position:fixed;inset:0;z-index:1;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;text-align:center;
+  padding:25px 18px;overflow-y:auto;
+  opacity:0;visibility:hidden;
+  transform:translateY(10px);
+  transition:opacity .9s,transform .9s,visibility .9s;
+}
+.screen.active{opacity:1;visibility:visible;transform:translateY(0)}
+.frame{
+  width:min(750px,100%);
+  position:relative;
+  padding:45px 25px;
+  border:1px solid rgba(222,190,255,.32);
+  background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(120,80,150,.06));
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 55px rgba(190,140,255,.1),inset 0 0 35px rgba(220,180,255,.035);
+}
+.frame:before,.frame:after{
+  position:absolute;content:"✿";color:#d9b8df;font-size:19px;
+}
+.frame:before{top:13px;left:17px}
+.frame:after{bottom:13px;right:17px}
+.eyebrow{
+  color:#d6b9eb;font-size:10px;letter-spacing:5px;
+  margin-bottom:24px;
+}
+h1{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:400;font-size:clamp(38px,8vw,75px);
+  line-height:1.15;
+}
+.script{
+  font-family:'Great Vibes',cursive;
+  color:#f0d9f1;
+  font-size:clamp(45px,9vw,80px);
+  text-shadow:0 0 25px rgba(220,175,255,.5);
+}
+.love-title{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-weight:600;
+  letter-spacing:2px;
+  font-size:clamp(48px,9vw,78px);
+  color:#f0d9f1;
+  text-shadow:0 0 25px rgba(220,175,255,.5);
+}
+.subtitle{
+  font-size:10px;letter-spacing:4px;color:#c7b6d9;
+  margin-top:20px;
+}
+.divider{
+  display:flex;align-items:center;justify-content:center;
+  gap:13px;margin:25px 0;color:#e8c9e7;
+}
+.divider:before,.divider:after{
+  content:"";width:55px;height:1px;
+  background:linear-gradient(90deg,transparent,#d9b8df);
+}
+.divider:after{transform:rotate(180deg)}
+button{
+  border:1px solid rgba(225,195,245,.7);
+  background:rgba(180,140,210,.12);
+  color:#fff2ff;padding:14px 26px;
+  border-radius:30px;margin-top:25px;
+  font:11px Montserrat,sans-serif;letter-spacing:2px;
+  cursor:pointer;transition:.3s;
+}
+button:hover{
+  background:rgba(210,170,230,.25);
+  box-shadow:0 0 25px #9d76b5;
+  transform:translateY(-3px);
+}
+.moon{
+  font-size:40px;color:#e9d4ff;
+  text-shadow:0 0 30px #d5aaff;
+  margin-bottom:20px;
+}
+.intro{
+  font-size:12px;line-height:1.9;
+  color:#cbbbdc;margin:15px auto;
+}
+.story-text{
+  max-width:570px;margin:18px auto;
+  font:21px/1.8 'Cormorant Garamond',serif;
+  color:#e9dff1;
+}
+.footer{
+  font-size:10px;letter-spacing:3px;
+  color:#aa97bd;margin-top:25px;
+}
+.garden{
+  position:absolute;bottom:-8px;left:0;right:0;
+  display:flex;justify-content:space-around;
+  font-size:clamp(25px,5vw,45px);
+  opacity:.8;pointer-events:none;
+}
+.garden span{animation:sway 4s ease-in-out infinite alternate}
+.garden span:nth-child(even){animation-delay:1s}
+@keyframes sway{to{transform:rotate(12deg) translateY(-8px)}}
+.orbit{
+  width:190px;height:190px;border:1px solid rgba(220,190,255,.2);
+  border-radius:50%;position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.orbit:before{
+  content:"✧";position:absolute;top:-10px;left:50%;
+  color:#f5dfff;font-size:20px;
+}
+.opening-moon{
+  font-size:52px;margin-bottom:20px;
+  filter:drop-shadow(0 0 18px #d6aaff);
+  animation:moonGlow 3s infinite alternate;
+}
+@keyframes moonGlow{to{filter:drop-shadow(0 0 35px #f1caff)}}
+.message{
+  opacity:0;
+  font:clamp(19px,3vw,25px)/1.6 'Cormorant Garamond',serif;
+  animation:appear 1s forwards;
+  margin:12px 0;
+}
+@keyframes appear{to{opacity:1;transform:translateY(0)}}
+.cards{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;margin-top:20px;
+}
+.card{
+  min-height:135px;padding:20px 14px;
+  border:1px solid rgba(220,190,255,.25);
+  background:rgba(255,255,255,.045);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;
+  transition:.35s;
+}
+.card:hover{transform:translateY(-5px);background:rgba(190,150,220,.13)}
+.card .icon{font-size:28px}
+.card h3{font:24px 'Cormorant Garamond',serif}
+.card p{font-size:11px;line-height:1.7;color:#d1c2df}
+.chat{
+  max-width:530px;margin:25px auto;
+  display:flex;flex-direction:column;gap:12px;
+}
+.bubble{
+  max-width:85%;padding:14px 17px;
+  border-radius:17px;font-size:12px;line-height:1.7;
+  text-align:left;
+}
+.left{align-self:flex-start;background:rgba(160,120,190,.2);border:1px solid #80638f}
+.right{align-self:flex-end;background:rgba(100,100,160,.2);border:1px solid #7773a5}
+.chat small{font-size:9px;color:#a998b8}
+.case{
+  max-width:550px;margin:22px auto;
+  padding:22px;border:1px dashed rgba(225,195,255,.4);
+  background:rgba(20,12,40,.35);
+}
+.case p{font-size:12px;line-height:2;color:#e0d3eb}
+.case h3{font:25px 'Cormorant Garamond',serif;margin-bottom:12px}
+.stamp{
+  display:inline-block;border:1px solid #e4b9d7;
+  padding:8px 12px;color:#e8c1de;
+  transform:rotate(-5deg);font-size:10px;letter-spacing:2px;
+}
+.quote{
+  max-width:550px;margin:22px auto;
+  padding:16px;border-left:2px solid #d7b3e2;
+  background:rgba(255,255,255,.035);
+  text-align:left;font:21px/1.6 'Cormorant Garamond',serif;
+}
+.flower-row{font-size:35px;letter-spacing:12px;margin:22px 0}
+
+/* Kazı kazan */
+.scratch-wrap{
+  position:relative;width:min(360px,100%);height:155px;
+  margin:24px auto 12px;border:1px solid rgba(225,195,245,.55);
+  border-radius:14px;overflow:hidden;
+  background:linear-gradient(135deg,rgba(180,140,210,.18),rgba(70,48,100,.5));
+}
+.scratch-message{
+  position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;padding:18px;
+  font:25px/1.5 'Cormorant Garamond',serif;color:#f7e8ff;
+}
+#scratchCanvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  touch-action:none;cursor:crosshair;transition:opacity .8s ease;
+}
+.scratch-wrap.revealed #scratchCanvas{
+  opacity:0;pointer-events:none;
+}
+.scratch-hint{
+  font-size:10px;letter-spacing:1px;
+  color:#cbbbdc;margin-top:10px;
+}
+
+/* Konfeti */
+#confettiLayer{
+  position:fixed;inset:0;z-index:30;
+  pointer-events:none;overflow:hidden;
+}
+.confetti-piece{
+  position:absolute;top:-18px;width:9px;height:14px;
+  opacity:0;
+  animation:confettiBurst var(--duration) ease-out forwards;
+  transform:rotate(var(--rotation));
+}
+@keyframes confettiBurst{
+  0%{opacity:1;transform:translate3d(0,0,0) rotate(0deg);}
+  15%{opacity:1;}
+  100%{
+    opacity:0;
+    transform:translate3d(var(--drift),105vh,0) rotate(var(--spin));
+  }
+}
+
+.stats{max-width:480px;margin:20px auto;text-align:left}
+.stat{
+  padding:14px;border-bottom:1px solid #4a395d;
+  font-size:12px;color:#e2d5ed;
+}
+.stat b{float:right;color:#e5c4ee}
+.envelope-wrap{
+  margin:35px auto 5px;width:220px;height:150px;
+  position:relative;cursor:pointer;perspective:700px;
+}
+.envelope{
+  position:absolute;inset:0;background:#70528e;
+  border:1px solid #d6b8ff;
+  box-shadow:0 0 40px rgba(190,150,255,.18);
+}
+.envelope:before{
+  content:"";position:absolute;bottom:0;left:0;
+  border-left:110px solid #8967a9;
+  border-right:110px solid #8967a9;
+  border-top:78px solid transparent;z-index:3;
+}
+.flap{
+  position:absolute;inset:0;background:#a084bc;
+  clip-path:polygon(0 0,100% 0,50% 70%);
+  transform-origin:top;transition:transform .8s;z-index:4;
+}
+.seal{
+  position:absolute;top:58px;left:90px;
+  width:40px;height:40px;background:#e5c9e9;
+  color:#51376d;border-radius:50%;
+  display:grid;place-items:center;z-index:5;
+}
+.envelope.open .flap{transform:rotateX(180deg)}
+.letter-content{
+  display:none;max-width:600px;margin:35px auto 0;
+  padding:25px;border:1px solid rgba(220,195,255,.3);
+  background:rgba(255,255,255,.06);
+}
+.letter-content.show{display:block;animation:appear 1s forwards}
+.letter-content p{
+  font:20px/1.8 'Cormorant Garamond',serif;
+  color:#f0e6ff;margin-bottom:15px;
+}
+.signature{font:38px 'Great Vibes',cursive;color:#e3c2f1;margin-top:20px}
+
+@media(max-width:520px){
+ html,body{min-height:100%;}
+ body{min-height:100svh;overflow:hidden;}
+ .screen{
+  min-height:100svh;
+  padding:calc(18px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));
+  align-items:center;
+  justify-content:center;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+ }
+ .frame{width:100%;padding:34px 16px;margin:auto;border-radius:3px;}
+ .eyebrow{font-size:9px;letter-spacing:3px;margin-bottom:18px}
+ h1{font-size:clamp(36px,10vw,54px);line-height:1.12;}
+ .script{font-size:clamp(43px,11vw,62px);}
+ .love-title{font-size:clamp(43px,11vw,60px);}
+ .opening-moon{font-size:44px;margin-bottom:12px}
+ .newyear-caption{font-size:8px;letter-spacing:2px;line-height:1.8}
+ .divider{margin:19px 0;gap:9px}
+ .divider:before,.divider:after{width:38px}
+ button{min-height:46px;padding:13px 24px;font-size:11px;touch-action:manipulation}
+ .cards{grid-template-columns:1fr;gap:10px}
+ .card{min-height:112px;padding:16px 12px}
+ .garden{font-size:26px}
+ .story-text{font-size:19px;line-height:1.7}
+ .bubble{max-width:92%;font-size:12px}
+ .case{padding:17px;margin:17px auto}
+ .quote{font-size:19px;padding:13px}
+ .flower-row{font-size:28px;letter-spacing:7px}
+ .scratch-wrap{height:145px}
+ .scratch-message{font-size:22px}
+ .letter-content{padding:18px;margin-top:25px}
+ .letter-content p{font-size:18px;line-height:1.7}
+ .seal{left:calc(50% - 20px)}
+}
+@media(max-width:380px){
+ .frame{padding:29px 13px}
+ .script{font-size:42px}
+ .newyear-lights span{width:6px;height:8px}
+ .eyebrow{letter-spacing:2px}
+}
+@media(max-height:650px) and (max-width:900px){
+ .screen{justify-content:flex-start;padding-top:16px;padding-bottom:16px}
+ .frame{margin-top:auto;margin-bottom:auto}
+ .opening-moon{font-size:36px;margin-bottom:8px}
+}
+
+/* İlk ekrana özel, zarif yılbaşı dokunuşları */
+#first{
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(174,111,76,.30) 0%,transparent 55%),
+    radial-gradient(ellipse at 10% 88%,rgba(116,25,39,.58) 0%,transparent 48%),
+    radial-gradient(ellipse at 90% 12%,rgba(27,105,68,.48) 0%,transparent 48%),
+    linear-gradient(145deg,#102c25 0%,#173b30 45%,#351b27 100%);
+}
+#first::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 48%,rgba(255,224,190,.10),transparent 66%);
+}
+#first .frame{
+  border-color:rgba(230,198,145,.42);
+  background:linear-gradient(145deg,rgba(255,245,220,.09),rgba(70,20,30,.16));
+  box-shadow:0 0 55px rgba(12,10,8,.22),inset 0 0 35px rgba(255,220,170,.035);
+}
+#first .frame:before,#first .frame:after{color:#d7b879}
+#first .eyebrow{color:#e8d4a9}
+#first .script{color:#fff0df;text-shadow:0 0 24px rgba(255,218,174,.32)}
+#first .divider{color:#f0d5a1}
+#first .divider:before,#first .divider:after{background:linear-gradient(90deg,transparent,#c9a66a)}
+#first .opening-moon{filter:drop-shadow(0 0 18px #e4c58b)}
+#first .newyear-caption{color:#e8d6b4;text-shadow:0 0 12px rgba(235,205,150,.35)}
+.newyear-lights{
+  position:absolute;top:0;left:0;right:0;height:76px;
+  z-index:0;pointer-events:none;opacity:.9;
+}
+.newyear-lights:before{
+  content:"";position:absolute;left:-3%;right:-3%;top:-35px;height:82px;
+  border-bottom:1px solid rgba(232,205,155,.42);
+  border-radius:0 0 50% 50%;
+}
+.newyear-lights span{
+  position:absolute;top:28px;width:7px;height:10px;border-radius:50% 50% 45% 45%;
+  background:#e85d62;box-shadow:0 0 10px 3px rgba(232,75,82,.58);
+  animation:lightTwinkle 2s ease-in-out infinite alternate;
+}
+.newyear-lights span:nth-child(1){left:8%;top:34px}
+.newyear-lights span:nth-child(2){left:22%;top:48px;animation-delay:.4s;background:#f2cf83;box-shadow:0 0 10px 3px rgba(255,210,125,.55)}
+.newyear-lights span:nth-child(3){left:37%;top:55px;animation-delay:.8s}
+.newyear-lights span:nth-child(4){left:52%;top:58px;animation-delay:.2s;background:#69bd83;box-shadow:0 0 10px 3px rgba(100,205,130,.55)}
+.newyear-lights span:nth-child(5){left:68%;top:53px;animation-delay:1s}
+.newyear-lights span:nth-child(6){left:83%;top:42px;animation-delay:.6s;background:#f2cf83;box-shadow:0 0 10px 3px rgba(255,210,125,.55)}
+.newyear-lights span:nth-child(7){left:95%;top:31px;animation-delay:1.2s}
+@keyframes lightTwinkle{from{opacity:.45;transform:scale(.8)}to{opacity:1;transform:scale(1.15)}}
+.newyear-snow{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.newyear-snowflake{
+  position:absolute;top:-20px;color:#f5edff;opacity:.0;
+  text-shadow:0 0 8px rgba(255,235,205,.8);
+  animation:snowDrift linear forwards;
+}
+@keyframes snowDrift{
+  0%{transform:translate3d(0,-15px,0) rotate(0deg);opacity:0}
+  12%{opacity:.75}
+  88%{opacity:.55}
+  100%{transform:translate3d(var(--sway),105vh,0) rotate(220deg);opacity:0}
+}
+.newyear-caption{
+  margin-top:15px;color:#d7c6e9;font-size:9px;letter-spacing:4px;
+  text-shadow:0 0 12px rgba(220,190,255,.45);
+}
+#first .frame{z-index:1}
+@media(prefers-reduced-motion:reduce){
+ .newyear-lights span,.newyear-snowflake{animation:none!important}
+}
+</style>
+</head>
+
+<body>
+<div id="stars"></div>
+<div id="petals"></div>
+<div id="glows"></div>
+<div id="confettiLayer"></div>
+
+<section class="screen active" id="first">
+ <div class="newyear-lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+ <div class="newyear-snow" id="newyearSnow" aria-hidden="true"></div>
+ <div class="opening-moon">☾</div>
+ <div class="frame">
+  <div class="eyebrow">01 · 01 · 2027</div>
+  <h1 class="script">Mutlu yıllar, sevgilimm</h1>
+  <div class="divider">✧</div>
+  <div class="newyear-caption">YENİ BİR YIL, BİZİM HİKÂYEMİZ ♡</div>
+  <div class="garden"></div>
+ </div>
+</section>
+
+<section class="screen" id="second">
+ <div class="frame">
+  <div class="moon">✧</div>
+  <h2>öncelikle sana yeni yılın için söylemek istediğim birkaç şey varr</h2>
+  <div class="divider">♡</div>
+  <button onclick="go('messages')">GOO</button>
+ </div>
+</section>
+
+<section class="screen" id="messages">
+ <div class="frame">
+  <div class="divider">♡</div>
+  <div id="messageList"></div>
+  <button onclick="go('manual')">GOOO</button>
+ </div>
+</section>
+
+<section class="screen" id="manual">
+ <div class="frame">
+  <h1 class="love-title">Aşkımız</h1>
+  <div class="cards">
+   <div class="card"><span class="icon">♡</span><h3>ask</h3><p>Biraz fazla bazen gereğinden de fazla</p></div>
+   <div class="card"><span class="icon">⚡</span><h3>Tartışma</h3><p>Bir cümleyle başlayıp sezon finaline dönüşebilir(korkunc)</p></div>
+   <div class="card"><span class="icon">🌷</span><h3>Çiçeğim</h3><p>Herkesin baharını beklediği bir dünyada, baharı tek bir insanda bulmak</p></div>
+   <div class="card"><span class="icon">📱</span><h3>Mesafe</h3><p>sikmisim mesafeyi sana cok asıgım</p></div>
+  </div>
+  <button onclick="go('scratch')">KÜÇÜK BİR SÜRPRİZ →</button>
+ </div>
+</section>
+
+<section class="screen" id="scratch">
+ <div class="frame">
+  <h1 class="script">kazı bakalım</h1>
+  <p class="intro">Parmağınla kazı ♡</p>
+  <div class="scratch-wrap">
+   <div class="scratch-message">iyi ki varsın bebegimm SENİ COK SEVİYORUM ♡</div>
+   <canvas id="scratchCanvas" aria-label="Gizli mesajı ortaya çıkarmak için kazıma alanı"></canvas>
+  </div>
+  <button onclick="go('flowers')">GOOOO →</button>
+ </div>
+</section>
+
+<section class="screen" id="flowers">
+ <div class="frame">
+  <div class="eyebrow">BU KISIM ÇİÇEĞİME</div>
+  <h1 class="script">Çiçeğim...</h1>
+  <div class="flower-row">🌷 ✿ 🌸</div>
+  <p class="story-text">
+   Sana “çiçeğim” diyorum; çünkü bu kelime bana
+   özel olmayı ve insanın içini sebepsizce
+   güzelleştiren bir şeyi hatırlatıyor.
+   Sen de benim için tam olarak öylesin.
+   Bazen tek bir mesajınla bile günümün havasını
+   değiştirebiliyorsun. O yüzden bu, sana söylediğim
+   sıradan bir hitap değil; sende bulduğum güzelliğin benim için özel olmanın adı
+  </p>
+  <button onclick="go('chat')">dünyanın en ikon konusması</button>
+ </div>
+</section>
+
+<section class="screen" id="chat">
+ <div class="frame">
+  <h1 class="script">Bizim normalimiz</h1>
+  <div class="chat">
+   <div class="bubble left">Nasılsın çiçeğim?</div>
+   <div class="bubble right">İyiyim, sen?</div>
+   <div class="bubble left">Bir şey diyeceğim ama...</div>
+   <div class="bubble right">Ne oldu yine?</div>
+   <div class="bubble left">Bir şey yok ya.</div>
+   <div class="bubble right">E tamam?</div>
+   <div class="bubble left">Neyse boş ver.</div>
+   <div class="bubble right">ABİ NE OLDU ŞİMDİ 😭</div>
+   <small>*Temsili konuşma. Gerçek olaylarla benzerlik tesadüf değildir.</small>
+  </div>
+  <button onclick="go('stats')">İLİŞKİMİZİN İSTATİSTİKLERİ ?</button>
+ </div>
+</section>
+
+<section class="screen" id="stats">
+ <div class="frame">
+  <h1 class="script">Bizim istatistikler</h1>
+  <div class="stats">
+   <div class="stat">Birbirimizi sevme <b>%1000</b></div>
+   <div class="stat">Küçücük konuyu büyütme <b>%999</b></div>
+   <div class="stat">Özleme miktarı <b>cokk fazla</b></div>
+   <div class="stat">Birbirimizi bırakma <b>Yok öyle</b></div>
+  </div>
+  <div class="quote">biraz saçmalıyoruz ama bizi diğerlerinden ayıranda bu değil midir? iyi ki seninleyim güzelim</div>
+  <button onclick="go('letter')">SON BİR ŞEY VAR... ♡</button>
+ </div>
+</section>
+
+<section class="screen" id="letter">
+ <div class="frame">
+  <div class="eyebrow">A LETTER FOR YOU</div>
+  <h1 class="script">Sana küçük bir mektup...</h1>
+  <p class="story-text">Açmak için zarfa dokun. ♡</p>
+  <div class="envelope-wrap" onclick="openLetter()">
+   <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="seal">♡</div>
+   </div>
+  </div>
+  <div class="letter-content" id="letterContent">
+   <p>Sevgilim,</p>
+   <p>
+   5 ayı geride bırakıyoruz ama sanki yılları geride bırakıyoruz gibi... sana o kadar alıştım ki gerçekten kısa süre de nasıl oldu inan açıklayamıyorum. seni kendime o kadar yakın hissetmek gerçekten bilmiyorum. hayatımda olmanı ne kadar sevdiğimi söylemek istiyorum. Bazen aramızdaki mesafeyi düşünüyorum ama sonra seninle kurduğumuz bağın bundan çok daha güzel olduğunu hatırlıyorum. Seni o kadar çok seviyorum ki, o kadar aşığım ki kırıldığım en ufak şey de çekip gidecek potansiyelde olmama reğmen seni asla bırakamıyorum. Ne yaptın bana bilmiyorum ama bildiğim tek şey seni gerçekten sevdiğim.
+   </p>
+   <p>
+   Seninle daha çok gülmek, daha çok konuşmak, yeni anılar biriktirmek ve bir gün bütün bu uzaklıkları geride bırakıp yan yana olmak istiyorum evet buna inanıyorum :)) umarım bu sefer yanılırım.
+   </p>
+   <p>
+İyi ki hayatımdasın. İyi ki Zümra bizi kavuşturmuş :)  İyi ki biz olmuşuz ve sayamadığım nice iyikilerimsin. Bu yıldan bizim için istediğim şey birbirimizi bırakmamamız ve ARTIK SAÇMA SALAK SEYLERE KAVGA ETMEMEMİZ sinirlendirme beni.💗💗
+</p>
+   <div class="signature">Seni çokkk seviyorum ♡</div>
+  </div>
+  <div class="footer">2027</div>
+ </div>
+</section>
+
+<script>
+function go(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ const target=document.getElementById(id);
+ if(target) target.classList.add("active");
+ if(id === "scratch") setTimeout(initScratchCard,100);
+}
+
+setTimeout(()=>go("second"),5000);
+
+// Yalnızca açılış ekranında süzülen minik kar taneleri
+const snowLayer=document.getElementById("newyearSnow");
+setInterval(()=>{
+ if(!snowLayer || !document.getElementById("first").classList.contains("active")) return;
+ const flake=document.createElement("span");
+ flake.className="newyear-snowflake";
+ flake.textContent=["❄","✧","❅"][Math.floor(Math.random()*3)];
+ flake.style.left=Math.random()*100+"%";
+ flake.style.fontSize=(Math.random()*9+8)+"px";
+ flake.style.setProperty("--sway",((Math.random()-.5)*100)+"px");
+ const duration=Math.random()*5+7;
+ flake.style.animationDuration=duration+"s";
+ snowLayer.appendChild(flake);
+ setTimeout(()=>flake.remove(),duration*1000);
+},420);
+
+// Yıldızlar
+for(let i=0;i<140;i++){
+ const s=document.createElement("span");
+ s.className="star";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ const size=Math.random()*3+1;
+ s.style.width=size+"px";
+ s.style.height=size+"px";
+ s.style.animationDelay=Math.random()*4+"s";
+ document.getElementById("stars").appendChild(s);
+}
+
+// Yapraklar
+setInterval(()=>{
+ const p=document.createElement("span");
+ p.className="petal";
+ p.textContent=["✿","❀","♡","✧"][Math.floor(Math.random()*4)];
+ p.style.left=Math.random()*100+"vw";
+ p.style.fontSize=(Math.random()*15+10)+"px";
+ p.style.animationDuration=(Math.random()*7+7)+"s";
+ document.getElementById("petals").appendChild(p);
+ setTimeout(()=>p.remove(),15000);
+},500);
+
+// Mesajlar
+const lines=[
+ ` şansın,bolluğun,zarafetin,mutluluğun,bol güzel haberler aldığın,
+ tüm hayallerininin ve isteklerinin gerçekleştiği, birrsürü BENLİ,
+ netlerinin tavan yaptığı, istediğin puanı aldığın ve istediğin üniversiteyi
+ kazandığın sağlıklı bir yıl diliyorum seni cokkk seviorumM💗💗`
+];
+
+const list=document.getElementById("messageList");
+lines.forEach((line,i)=>{
+ const p=document.createElement("p");
+ p.className="message";
+ p.textContent=line;
+ p.style.animationDelay=(i*1.5)+"s";
+ list.appendChild(p);
+});
+
+// Kazı-kazan kartı
+let scratchReady = false;
+let scratchRevealed = false;
+
+function initScratchCard(){
+ const canvas=document.getElementById("scratchCanvas");
+ if(!canvas || scratchReady) return;
+
+ const rect=canvas.getBoundingClientRect();
+ const dpr=window.devicePixelRatio || 1;
+ canvas.width=Math.round(rect.width*dpr);
+ canvas.height=Math.round(rect.height*dpr);
+
+ const ctx=canvas.getContext("2d");
+ ctx.scale(dpr,dpr);
+
+ const gradient=ctx.createLinearGradient(0,0,rect.width,rect.height);
+ gradient.addColorStop(0,"#b99acb");
+ gradient.addColorStop(.5,"#80618f");
+ gradient.addColorStop(1,"#4c3b68");
+
+ ctx.fillStyle=gradient;
+ ctx.fillRect(0,0,rect.width,rect.height);
+
+ ctx.fillStyle="rgba(255,255,255,.18)";
+ ctx.font="12px Montserrat";
+ ctx.textAlign="center";
+ ctx.fillText("✧  KAZI VE SÜRPRİZİNİ GÖR  ✧",rect.width/2,rect.height/2+4);
+
+ ctx.globalCompositeOperation="destination-out";
+
+ let drawing=false;
+
+ function erase(e){
+  if(!drawing || scratchRevealed) return;
+
+  const r=canvas.getBoundingClientRect();
+  const x=e.clientX-r.left;
+  const y=e.clientY-r.top;
+
+  ctx.beginPath();
+  ctx.arc(x,y,19,0,Math.PI*2);
+  ctx.fill();
+
+  checkScratchProgress();
+ }
+
+ function checkScratchProgress(){
+  if(scratchRevealed) return;
+
+  const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+  let cleared=0;
+
+  for(let i=3;i<pixels.length;i+=4*12){
+   if(pixels[i]<80) cleared++;
+  }
+
+  const total=Math.ceil((pixels.length/4)/12);
+
+  if(cleared/total > 0.32){
+   scratchRevealed=true;
+
+   document.querySelector(".scratch-wrap").classList.add("revealed");
+   document.querySelector(".scratch-hint").textContent="SÜRPRİİİZ! ♡";
+
+   launchConfetti();
+  }
+ }
+
+ canvas.addEventListener("pointerdown",e=>{
+  drawing=true;
+  canvas.setPointerCapture(e.pointerId);
+  erase(e);
+ });
+
+ canvas.addEventListener("pointermove",erase);
+
+ const stop=()=>{drawing=false};
+ canvas.addEventListener("pointerup",stop);
+ canvas.addEventListener("pointercancel",stop);
+
+ scratchReady=true;
+}
+
+// Mesaj ortaya çıkınca konfeti patlaması
+function launchConfetti(){
+ const layer=document.getElementById("confettiLayer");
+ const colors=[
+  "#f5c8e8",
+  "#d9bfff",
+  "#fff0a8",
+  "#b8d9ff",
+  "#e9a9c8",
+  "#ffffff"
+ ];
+
+ for(let i=0;i<110;i++){
+  const piece=document.createElement("span");
+  piece.className="confetti-piece";
+
+  piece.style.left=(Math.random()*100)+"vw";
+  piece.style.backgroundColor=colors[Math.floor(Math.random()*colors.length)];
+
+  piece.style.setProperty("--duration",(2.2+Math.random()*2.2)+"s");
+  piece.style.setProperty("--drift",((Math.random()-.5)*260)+"px");
+  piece.style.setProperty("--spin",(Math.random()*1000+300)+"deg");
+  piece.style.setProperty("--rotation",(Math.random()*180)+"deg");
+
+  piece.style.animationDelay=(Math.random()*.45)+"s";
+
+  layer.appendChild(piece);
+  setTimeout(()=>piece.remove(),5000);
+ }
+}
+
+// Zarf
+function openLetter(){
+ document.getElementById("envelope").classList.add("open");
+
+ setTimeout(()=>{
+  document.getElementById("letterContent").classList.add("show");
+ },650);
+}
+</script>
+</body>
+</html>
